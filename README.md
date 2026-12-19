@@ -3,7 +3,7 @@
 ### Supported devices
 - Coral Edge TPU (USB\*, M.2, mPCIe)
 - Intel Movidius Myriad X VPU (Neural Compute Stick 2\*)
-- Raspberry Pi 3/4 GPU
+- Raspberry Pi 3/4 GPU (Raspberry Pi kernel), Raspberry Pi V3D GPU (upstream `v3d` driver)
 - Sonoff ZBDongle-E 
 - Rockchip RK3588 NPU (upstream `rocket` driver)
 - ARM Mali GPU (upstream `lima`, `panfrost`, `panthor` drivers)

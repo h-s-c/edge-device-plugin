@@ -10,6 +10,9 @@ import (
 	pluginapi "k8s.io/kubelet/pkg/apis/deviceplugin/v1beta1"
 )
 
+// raspberrypiLegacyID is the device advertised on the Raspberry Pi kernel.
+const raspberrypiLegacyID = "/dev/vchiq /dev/vcsm-cma /dev/video10 /dev/video11 /dev/video12 /dev/dri"
+
 type RasberrypiDevicePlugin struct {
 	pluginapi.UnimplementedDevicePluginServer
 	name string
@@ -23,11 +26,21 @@ func (dp *RasberrypiDevicePlugin) ListAndWatch(e *pluginapi.Empty, s pluginapi.D
 	devs := []*pluginapi.Device{}
 	// Detect Raspberry Pi
 	if _, err := os.Stat("/sys/class/vc-mem"); err == nil || os.IsExist(err) {
+		// Raspberry Pi kernel
 		dev := &pluginapi.Device{
-			ID:     "/dev/vchiq /dev/vcsm-cma /dev/video10 /dev/video11 /dev/video12 /dev/dri",
+			ID:     raspberrypiLegacyID,
 			Health: pluginapi.Healthy,
 		}
 		devs = append(devs, dev)
+	} else {
+		// Mainline kernel: V3D render nodes
+		for _, id := range FindDRMDevices(matchDriverName("v3d")) {
+			dev := &pluginapi.Device{
+				ID:     id,
+				Health: pluginapi.Healthy,
+			}
+			devs = append(devs, dev)
+		}
 	}
 
 	for {
@@ -44,6 +57,18 @@ func (dp *RasberrypiDevicePlugin) Allocate(ctx context.Context, r *pluginapi.All
 		response := pluginapi.ContainerAllocateResponse{}
 		for _, id := range req.DevicesIds {
 			log.Println("Allocating devices: ", id)
+
+			if id != raspberrypiLegacyID {
+				for _, node := range DRMDeviceNodes(id) {
+					dev := &pluginapi.DeviceSpec{
+						HostPath:      node,
+						ContainerPath: node,
+						Permissions:   "rw",
+					}
+					response.Devices = append(response.Devices, dev)
+				}
+				continue
+			}
 
 			// OpenMAX Video
 			dev1 := &pluginapi.DeviceSpec{
