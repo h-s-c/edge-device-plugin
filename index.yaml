@@ -2,6 +2,28 @@ apiVersion: v1
 entries:
   edge-device-plugin:
   - apiVersion: v2
+    appVersion: 0.6.0
+    created: "2026-12-19T13:48:17.794255865Z"
+    description: A Helm chart for deploying Kubernetes Edge Device Plugin
+    digest: 31736bad5d1fc881a4683868511d83472379b05640fb131ba47d89837b246d49
+    home: https://github.com/h-s-c/edge-device-plugin
+    keywords:
+    - coral edge tpu
+    - movidius myriad x vpu
+    - raspberry pi
+    - rockchip npu
+    - arm mali gpu
+    kubeVersion: '>= 1.18.0'
+    maintainers:
+    - name: Kevin Schmidt
+    name: edge-device-plugin
+    sources:
+    - https://github.com/h-s-c/edge-device-plugin
+    type: application
+    urls:
+    - https://github.com/h-s-c/edge-device-plugin/releases/download/edge-device-plugin-0.6.0/edge-device-plugin-0.6.0.tgz
+    version: 0.6.0
+  - apiVersion: v2
     appVersion: 0.5.0
     created: "2025-06-09T19:58:02.415135585Z"
     description: A Helm chart for deploying Kubernetes Edge Device Plugin
@@ -722,4 +744,4 @@ entries:
     urls:
     - https://github.com/h-s-c/edge-device-plugin/releases/download/edge-device-plugin-0.1.0/edge-device-plugin-0.1.0.tgz
     version: 0.1.0
-generated: "2025-06-09T19:58:02.415457045Z"
+generated: "2026-12-19T13:48:17.794384056Z"
