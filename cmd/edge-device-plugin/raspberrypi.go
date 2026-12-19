@@ -11,6 +11,7 @@ import (
 )
 
 type RasberrypiDevicePlugin struct {
+	pluginapi.UnimplementedDevicePluginServer
 	name string
 }
 
@@ -41,7 +42,7 @@ func (dp *RasberrypiDevicePlugin) Allocate(ctx context.Context, r *pluginapi.All
 	responses := pluginapi.AllocateResponse{}
 	for _, req := range r.ContainerRequests {
 		response := pluginapi.ContainerAllocateResponse{}
-		for _, id := range req.DevicesIDs {
+		for _, id := range req.DevicesIds {
 			log.Println("Allocating devices: ", id)
 
 			// OpenMAX Video

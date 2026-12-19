@@ -14,6 +14,7 @@ import (
 )
 
 type CoralDevicePlugin struct {
+	pluginapi.UnimplementedDevicePluginServer
 	name string
 }
 
@@ -94,7 +95,7 @@ func (dp *CoralDevicePlugin) Allocate(ctx context.Context, r *pluginapi.Allocate
 	responses := pluginapi.AllocateResponse{}
 	for _, req := range r.ContainerRequests {
 		response := pluginapi.ContainerAllocateResponse{}
-		for _, id := range req.DevicesIDs {
+		for _, id := range req.DevicesIds {
 			log.Println("Allocating device: ", id)
 			dev := &pluginapi.DeviceSpec{
 				HostPath:      id,
