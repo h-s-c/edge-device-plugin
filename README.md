@@ -5,6 +5,7 @@
 - Intel Movidius Myriad X VPU (Neural Compute Stick 2\*)
 - Raspberry Pi 3/4 GPU
 - Sonoff ZBDongle-E 
+- Rockchip RK3588 NPU (upstream `rocket` driver)
 
 ## Install DaemonSet
 ### Helm chart
@@ -46,4 +47,11 @@ resources:
     sonoff.tech/gateway: 1
   limits:
     sonoff.tech/gateway: 1
+```
+```yaml
+resources: 
+  requests:
+    rockchip.com/npu: 1
+  limits:
+    rockchip.com/npu: 1
 ```

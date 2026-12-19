@@ -38,5 +38,11 @@ func main() {
 		sonoffmanager := dpm.NewManager(SonoffLister{})
 		sonoffmanager.Run()
 	}()
+	wg.Add(1)
+	go func() {
+		defer wg.Done()
+		rockchipmanager := dpm.NewManager(RockchipLister{})
+		rockchipmanager.Run()
+	}()
 	wg.Wait()
 }
