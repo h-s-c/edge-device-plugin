@@ -44,5 +44,13 @@ func main() {
 		rockchipmanager := dpm.NewManager(RockchipLister{})
 		rockchipmanager.Run()
 	}()
+	for _, namespace := range DRMNamespaces() {
+		wg.Add(1)
+		go func(namespace string) {
+			defer wg.Done()
+			drmmanager := dpm.NewManager(DRMLister{namespace: namespace})
+			drmmanager.Run()
+		}(namespace)
+	}
 	wg.Wait()
 }

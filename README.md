@@ -6,6 +6,7 @@
 - Raspberry Pi 3/4 GPU
 - Sonoff ZBDongle-E 
 - Rockchip RK3588 NPU (upstream `rocket` driver)
+- ARM Mali GPU (upstream `lima`, `panfrost`, `panthor` drivers)
 
 ## Install DaemonSet
 ### Helm chart
@@ -54,4 +55,11 @@ resources:
     rockchip.com/npu: 1
   limits:
     rockchip.com/npu: 1
+```
+```yaml
+resources: 
+  requests:
+    arm.com/gpu: 1
+  limits:
+    arm.com/gpu: 1
 ```
